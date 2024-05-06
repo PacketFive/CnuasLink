@@ -1,0 +1,23 @@
+CnuasLink Licensing
+================
+
+CnuasLink is dual-licensed under GPL-2.0-or-later OR MIT. Each source file
+carries an SPDX-License-Identifier tag that is authoritative; the summary
+below is for convenience only.
+
+* switch/ — CnuasLink Switch daemon (cnuasgpu-link-switchd).
+  SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+* cli/ — Python management CLI (cnuaslink-cli).
+  SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+
+* qemu/ — git submodule pointing to PacketFive/qemu. QEMU itself is licensed
+  under GPL-2.0-or-later; see qemu/COPYING and qemu/LICENSE for full terms.
+
+* docs/ — Project documentation.
+  SPDX-License-Identifier: CC-BY-4.0
+
+Full text of GPL-2.0-or-later, MIT, and CC-BY-4.0:
+  - https://www.gnu.org/licenses/gpl-2.0.html
+  - https://opensource.org/license/mit
+  - https://creativecommons.org/licenses/by/4.0/legalcode

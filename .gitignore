@@ -1,0 +1,16 @@
+# Build artefacts
+*.o
+*.so
+*.so.*
+switch/cnuasgpu-link-switchd
+switch/src/*.o
+cli/build/
+cli/*.egg-info/
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
