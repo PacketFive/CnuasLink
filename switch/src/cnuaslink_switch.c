@@ -177,3 +177,51 @@ void cnuaslink_switch_destroy(struct cnuaslink_switch *s)
 		close(s->epoll_fd);
 }
 
+int cnuaslink_fdb_learn(struct cnuaslink_switch *s, uint16_t gpu_id, int port)
+{
+	if (gpu_id == CNUASLINK_GPU_INVALID || gpu_id == CNUASLINK_GPU_BROADCAST)
+		return -1;
+
+	int free_slot = -1;
+	for (int i = 0; i < CNUASLINK_FDB_SIZE; i++) {
+		if (s->fdb[i].in_use && s->fdb[i].gpu_id == gpu_id) {
+			s->fdb[i].port_id = port;
+			s->fdb[i].last_seen_ms = cnuaslink_now_ms();
+			return 0;
+		}
+		if (!s->fdb[i].in_use && free_slot < 0)
+			free_slot = i;
+	}
+	if (free_slot < 0)
+		return -1;
+	s->fdb[free_slot].gpu_id = gpu_id;
+	s->fdb[free_slot].port_id = port;
+	s->fdb[free_slot].last_seen_ms = cnuaslink_now_ms();
+	s->fdb[free_slot].in_use = true;
+	HL_INFO("fdb learn: gpu_id=%u port=%d", gpu_id, port);
+	return 0;
+}
+
+int cnuaslink_fdb_lookup(struct cnuaslink_switch *s, uint16_t gpu_id)
+{
+	if (gpu_id == CNUASLINK_GPU_INVALID || gpu_id == CNUASLINK_GPU_BROADCAST)
+		return -1;
+	for (int i = 0; i < CNUASLINK_FDB_SIZE; i++) {
+		if (s->fdb[i].in_use && s->fdb[i].gpu_id == gpu_id)
+			return s->fdb[i].port_id;
+	}
+	return -1;
+}
+
+void cnuaslink_fdb_dump(struct cnuaslink_switch *s,
+                     void (*emit)(void *ctx, uint16_t gpu_id, int port,
+                                  uint64_t last_seen_ms),
+                     void *ctx)
+{
+	for (int i = 0; i < CNUASLINK_FDB_SIZE; i++) {
+		if (!s->fdb[i].in_use)
+			continue;
+		emit(ctx, s->fdb[i].gpu_id, s->fdb[i].port_id,
+		     s->fdb[i].last_seen_ms);
+	}
+}
