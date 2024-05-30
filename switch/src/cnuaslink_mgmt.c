@@ -146,6 +146,29 @@ static void emit_fdb_dump(struct cnuaslink_switch *s, struct buf *b)
 	buf_appendf(b, "]}");
 }
 
+static void emit_telemetry(struct cnuaslink_switch *s, struct buf *b)
+{
+	buf_appendf(b,
+		"{\"ok\":true,\"switch_id\":\"%s\","
+		"\"frames_rx\":%llu,\"frames_tx\":%llu,\"frames_dropped\":%llu,"
+		"\"ports\":%d}",
+		s->switch_id,
+		(unsigned long long)s->total_frames_rx,
+		(unsigned long long)s->total_frames_tx,
+		(unsigned long long)s->total_frames_dropped,
+		s->n_ports);
+}
+
+static void clear_telemetry(struct cnuaslink_switch *s, struct buf *b)
+{
+	for (int i = 0; i < s->n_ports; i++)
+		memset(&s->ports[i].stats, 0, sizeof(s->ports[i].stats));
+	s->total_frames_rx = 0;
+	s->total_frames_tx = 0;
+	s->total_frames_dropped = 0;
+	buf_appendf(b, "{\"ok\":true}");
+}
+
 static void set_link_state(struct cnuaslink_switch *s, struct buf *b,
                            int port, int enabled)
 {
@@ -188,6 +211,10 @@ int cnuaslink_mgmt_handle(struct cnuaslink_switch *s, int conn_fd)
 		emit_port_status(s, &out);
 	} else if (strncmp(cmd, "gpu_fdb_dump", 12) == 0) {
 		emit_fdb_dump(s, &out);
+	} else if (strncmp(cmd, "telemetry_dump", 14) == 0) {
+		emit_telemetry(s, &out);
+	} else if (strncmp(cmd, "telemetry_clear", 15) == 0) {
+		clear_telemetry(s, &out);
 	} else if (strncmp(cmd, "set_link_state", 14) == 0) {
 		const char *pp = find_kv(in, "\"port\"");
 		const char *pe = find_kv(in, "\"enabled\"");
