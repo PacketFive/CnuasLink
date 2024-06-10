@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "cnuaslink_proto",
+    hdrs = ["include/cnuaslink_proto.h"],
+    includes = ["include"],
+)
+
+cc_library(
+    name = "cnuaslink_lib",
+    srcs = [
+        "src/cnuaslink_loop.c",
+        "src/cnuaslink_mgmt.c",
+        "src/cnuaslink_switch.c",
+    ],
+    hdrs = [
+        "src/cnuaslink_switch.h",
+    ],
+    includes = ["src"],
+    deps = [":cnuaslink_proto"],
+    copts = ["-D_GNU_SOURCE"],
+)
+
+cc_binary(
+    name = "cnuasgpu-link-switchd",
+    srcs = ["src/main.c"],
+    deps = [":cnuaslink_lib"],
+    copts = ["-D_GNU_SOURCE"],
+)
