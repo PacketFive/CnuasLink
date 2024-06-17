@@ -142,3 +142,22 @@ def test_discovery_learns_gpu_fdb(link):
     assert ids.get(GPU_B) == 1, ids
 
 
+def test_unicast_forwarding(link):
+    link.a.send(frame(TYPE_DATA, GPU_A, GPU_B, b"unicast-payload"))
+    f = parse_hdr(link.b.recv(4096))
+    assert f["type"] == TYPE_DATA, f
+    assert f["src"] == GPU_A, f
+    assert f["dst"] == GPU_B, f
+    assert f["payload"] == b"unicast-payload", f
+
+
+def test_broadcast_reaches_peer(link):
+    link.b.send(frame(TYPE_DATA, GPU_B, GPU_BCAST, b"broadcast"))
+    fa = parse_hdr(link.a.recv(4096))
+    assert fa["payload"] == b"broadcast", fa
+
+
+def test_broadcast_not_looped_back_to_ingress(link):
+    assert_no_frame(link.b, "sender received its own broadcast")
+
+
