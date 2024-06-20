@@ -161,3 +161,28 @@ def test_broadcast_not_looped_back_to_ingress(link):
     assert_no_frame(link.b, "sender received its own broadcast")
 
 
+def test_port_status_counters(link):
+    ps = link.mgmt({"cmd": "port_status"})
+    assert ps["ok"] is True, ps
+    port0 = next(p for p in ps["ports"] if p["port"] == 0)
+    port1 = next(p for p in ps["ports"] if p["port"] == 1)
+    assert port0["link_up"] and port1["link_up"], ps
+    assert port0["peer_gpu_id"] == GPU_A, port0
+    assert port1["peer_gpu_id"] == GPU_B, port1
+    assert port0["rx_frames"] >= 2, port0
+    assert port1["tx_frames"] >= 1, port1
+
+
+def test_disabled_port_drops_frames(link):
+    r = link.mgmt({"cmd": "set_link_state", "port": 1, "enabled": False})
+    assert r["ok"] is True, r
+
+    link.a.send(frame(TYPE_DATA, GPU_A, GPU_B, b"should-drop"))
+    assert_no_frame(link.b, "frame forwarded to a disabled port")
+
+
+def test_telemetry_records_the_drop(link):
+    tel = link.mgmt({"cmd": "telemetry_dump"})
+    assert tel["ok"] is True, tel
+    assert tel["switch_id"] == "test-switch", tel
+    assert tel["frames_dropped"] >= 1, tel
