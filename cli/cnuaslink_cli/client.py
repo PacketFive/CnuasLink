@@ -12,7 +12,7 @@ class MgmtClient:
     def __init__(self, socket_path: str = "/var/run/cnuaslink/mgmt.sock") -> None:
         self._path = socket_path
 
-    def send(self, command: dict[str, Any]) -> bytes:
+    def send(self, command: dict[str, Any]) -> dict[str, Any]:
         sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         sock.settimeout(5.0)
         try:
@@ -26,6 +26,6 @@ class MgmtClient:
                 data += chunk
                 if b"\n" in data:
                     break
-            return data
+            return json.loads(data.decode().strip())
         finally:
             sock.close()
