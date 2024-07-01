@@ -4,12 +4,15 @@ from __future__ import annotations
 import typer
 
 from cnuaslink_cli.client import MgmtClient
+from cnuaslink_cli.commands import version
 
 app = typer.Typer(
     name="cnuaslink-cli",
     help="CnuasLink Switch (NVSwitch-equivalent) management CLI",
     no_args_is_help=True,
 )
+
+app.add_typer(version.app,   name="version",   help="Daemon version")
 
 
 @app.callback()
