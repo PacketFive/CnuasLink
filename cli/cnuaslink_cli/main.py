@@ -4,7 +4,7 @@ from __future__ import annotations
 import typer
 
 from cnuaslink_cli.client import MgmtClient
-from cnuaslink_cli.commands import port, version
+from cnuaslink_cli.commands import port, fdb, version
 
 app = typer.Typer(
     name="cnuaslink-cli",
@@ -13,6 +13,7 @@ app = typer.Typer(
 )
 
 app.add_typer(port.app,      name="port",      help="Port status / counters")
+app.add_typer(fdb.app,       name="fdb",       help="GPU forwarding database")
 app.add_typer(version.app,   name="version",   help="Daemon version")
 
 
