@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "cnuaslink-cli"
+version = "0.1.0"
+description = "CnuasLink Switch (NVSwitch-equivalent) management CLI"
+authors = ["PacketFive"]
+license = "GPL-2.0-or-later OR MIT"
+readme = "README.md"
+packages = [{ include = "cnuaslink_cli" }]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+typer = ">=0.12"
+rich = ">=13"
+
+[tool.poetry.scripts]
+cnuaslink-cli = "cnuaslink_cli.main:cli"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

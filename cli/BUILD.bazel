@@ -1,0 +1,16 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+package(default_visibility = ["//visibility:public"])
+
+py_library(
+    name = "cnuaslink_cli_lib",
+    srcs = glob(["cnuaslink_cli/**/*.py"]),
+    imports = ["."],
+)
+
+py_binary(
+    name = "cnuaslink-cli",
+    srcs = ["cnuaslink_cli/main.py"],
+    main = "cnuaslink_cli/main.py",
+    deps = [":cnuaslink_cli_lib"],
+)
