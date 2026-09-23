@@ -1,0 +1,33 @@
+CnuasLink maintainership
+========================
+
+Field definitions
+-----------------
+
+M: Maintainer with merge and release responsibility
+R: Reviewer or GitHub review team
+W: Project or documentation website
+T: Source repository
+F: Maintained file or directory pattern
+
+CNUASLINK PROJECT
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+W: https://cnuas.io/
+T: https://github.com/PacketFive/CnuasLink.git
+F: *
+
+CNUASLINK SWITCH DAEMON
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: switch/
+
+CNUASLINK MANAGEMENT CLI
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: cli/
+
+CNUASLINK DOCUMENTATION AND RFCs
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: docs/
